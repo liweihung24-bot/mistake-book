@@ -161,7 +161,7 @@ button.b:disabled{opacity:.5}
   <b>Gemini API Key（圖片轉文字用）</b>
   <div class="hint">到 aistudio.google.com 免費申請。金鑰只存在這支手機的瀏覽器，不會上傳到本網站。</div>
   <label>API Key</label><input id="key" type="password" autocomplete="off">
-  <label>模型</label><input id="model" value="gemini-2.5-flash">
+  <label>模型</label><input id="model" value="gemini-3.5-flash-lite">
   <button class="b" id="saveSet" style="margin-top:10px">儲存設定</button>
  </div>
  <div class="card">
@@ -312,7 +312,7 @@ $('#ocrBtn').onclick=async()=>{
  try{
   const blob=await croppedBlob();const data=await blobToB64(blob);
   const prompt='請辨識圖片中的考卷題目文字，使用繁體中文輸出。所有數學式、分數、根號、指數、幾何符號都要轉成 LaTeX，行內用 $...$ 包住，獨立公式用 $$...$$。保留題號與選項(A)(B)(C)(D)。忽略手寫答案、紅筆批改與分數。只輸出題目文字，不要任何說明。';
-  const model=store.get('gmodel','gemini-2.5-flash');
+  const model=store.get('gmodel','gemini-3.5-flash-lite');
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:'image/jpeg',data}}]}],generationConfig:{temperature:0}})});
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
   const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
@@ -336,8 +336,8 @@ $('#save').onclick=async()=>{
 };
 
 /* ---------- settings / backup ---------- */
-$('#key').value=store.get('gkey');$('#model').value=store.get('gmodel','gemini-2.5-flash');
-$('#saveSet').onclick=()=>{store.set('gkey',$('#key').value.trim());store.set('gmodel',$('#model').value.trim()||'gemini-2.5-flash');toast('設定已儲存')};
+$('#key').value=store.get('gkey');$('#model').value=store.get('gmodel','gemini-3.5-flash-lite');
+$('#saveSet').onclick=()=>{store.set('gkey',$('#key').value.trim());store.set('gmodel',$('#model').value.trim()||'gemini-3.5-flash-lite');toast('設定已儲存')};
 $('#exp').onclick=async()=>{
  const out=[];
  for(const i of await all())out.push(i);
@@ -373,7 +373,7 @@ async function genPractice(){
   const prompt=`你是台灣國中${it.subject}老師。請根據下面這題學生答錯的題目，出 3 題「相似題」：考同一個單元與觀念、難度相近，但數字、情境或選項不同，不能與原題相同。使用繁體中文，數學式用 LaTeX（行內用 $...$）。選擇題要附選項。每題都要有正確答案與簡短解題步驟。\n單元：${it.unit||'（未填）'}\n原題：${it.text||'（見圖片）'}\n原題解法：${it.solution||'（無）'}\n已出過的題目（不要重複）：\n${pCur.map(p=>p.question).join('\n')||'（無）'}`;
   const parts=[{text:prompt}];
   if(!it.text&&it.img)parts.push({inlineData:{mimeType:'image/jpeg',data:it.img.split(',')[1]}});
-  const model=store.get('gmodel','gemini-2.5-flash');
+  const model=store.get('gmodel','gemini-3.5-flash-lite');
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:.8,responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{question:{type:'STRING'},answer:{type:'STRING'},solution:{type:'STRING'}},required:['question','answer']}}}})});
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
   const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
