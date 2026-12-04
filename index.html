@@ -57,7 +57,7 @@ button.b:disabled{opacity:.5}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
 .hint{font-size:13px;color:var(--mute)}
 .view{display:none}.view.on{display:block}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px 18px;border-radius:99px;display:none;z-index:30;box-shadow:0 0 18px color-mix(in srgb,var(--pri) 55%,transparent);white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px 18px;border-radius:18px;display:none;z-index:30;box-shadow:0 0 18px color-mix(in srgb,var(--pri) 55%,transparent);max-width:90vw;text-align:center;line-height:1.4}
 .blank{display:none}
 .prac{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 #login{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
@@ -108,6 +108,8 @@ button.b:disabled{opacity:.5}
 .opt.wrong .cb::after{content:'✕';position:absolute;inset:0;color:var(--bad);font-size:15px;line-height:18px;text-align:center;font-weight:800}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 .solbox{display:none}.solbox.open{display:block}
+.aibox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:12px}
+.aisec{margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
 @media print{
  .solbox{display:none!important}.solbox.print{display:block!important}
  .opt{border:0;background:#fff!important;color:#000;padding:2px 0;margin:2px 0;animation:none}.opt .cb{border-color:#000}.opt .ol{color:#000}
@@ -192,8 +194,19 @@ button.b:disabled{opacity:.5}
   <label>錯誤原因</label>
   <select id="cause"><option>計算錯誤</option><option>觀念不清</option><option>粗心看錯</option><option>不會做</option><option>時間不夠</option><option>其他</option></select>
   <label>正確答案（選擇題才需要，點選項時用來判斷對錯）</label>
-  <select id="answer"><option value="">未設定／非選擇題</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+  <select id="answer"><option value="">未設定／非選擇題</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  <label>選項框顯示方式</label>
+  <select id="mc"><option value="">自動判斷（預設）</option><option value="yes">這是選擇題：一定要顯示選項框</option><option value="no">不是選擇題：不顯示選項框</option></select>
+  <div class="hint">支援 (A)(B)(C)、(1)(2)(3)、①②③、(甲)(乙)(丙)。如果小題 (1)(2) 被誤判成選項，選「不是選擇題」；沒出現框框就選「一定要顯示」。</div>
   <label>正確解法／筆記</label><textarea id="solution"></textarea>
+  <div class="aibox">
+   <b>🤖 AI 解答（選用）</b>
+   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="showAi" style="width:auto"> 在「看解答」裡顯示 AI 解答</label>
+   <button class="b g" id="aiBtn" type="button" style="margin-top:8px;width:100%">產生 AI 解答</button>
+   <div class="hint" id="aiAnsTxt" style="margin-top:6px"></div>
+   <textarea id="aiSol" placeholder="按上方按鈕產生，也可以自己修改" style="margin-top:6px"></textarea>
+   <div class="hint">AI 可能出錯，僅供參考，請對照老師的解答。</div>
+  </div>
   <div class="row" style="margin-top:14px"><button class="b" id="save">儲存</button><button class="b g" id="reset">清除</button></div>
  </div>
 </section>
@@ -288,33 +301,47 @@ function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggl
 /* ---------- list ---------- */
 function updateHud(its){const m=its.filter(i=>i.mastered).length;{const lv=Math.floor(m/5)+1,R=THEMES[state.theme].ranks;$('#lv').textContent='Lv.'+lv+' '+R[Math.min(lv-1,R.length-1)]}$('#count').textContent=`已征服 ${m}/${its.length}`;$('#xpbar').style.width=Math.max(4,(m%5)/5*100)+'%'}
 /* ---------- clickable options ---------- */
-function parseOptions(text){
- const re=/[(（]\s*([A-Ha-h])\s*[)）]/g,ms=[];let m;
- while((m=re.exec(text||'')))ms.push({k:m[1].toUpperCase(),i:m.index,e:re.lastIndex});
- const a=ms.findIndex(x=>x.k==='A');if(a<0)return null;
- const seq=[ms[a]];let want='B';
- for(let j=a+1;j<ms.length;j++)if(ms[j].k===want){seq.push(ms[j]);want=String.fromCharCode(want.charCodeAt(0)+1)}
- if(seq.length<2)return null;
- return {stem:text.slice(0,seq[0].i).trim(),opts:seq.map((x,n)=>({k:x.k,t:text.slice(x.e,n+1<seq.length?seq[n+1].i:text.length).trim()}))};
+const LSETS=[
+ {re:/[(（]\s*([A-Ha-h])\s*[)）]/g,seq:'ABCDEFGH',up:true,show:k=>`(${k})`},
+ {re:/([①②③④⑤⑥⑦⑧⑨⑩])/g,seq:'①②③④⑤⑥⑦⑧⑨⑩',show:k=>k},
+ {re:/[(（]\s*([1-9])\s*[)）]/g,seq:'123456789',num:true,show:k=>`(${k})`},
+ {re:/[(（]\s*([甲乙丙丁戊])\s*[)）]/g,seq:'甲乙丙丁戊',show:k=>`(${k})`}
+];
+const canon=k=>{k=String(k||'').trim();const c='①②③④⑤⑥⑦⑧⑨⑩'.indexOf(k);if(c>=0)return String(c+1);const q='甲乙丙丁戊'.indexOf(k);if(q>=0)return String(q+1);return k.toUpperCase()};
+function parseOptions(text,mode){
+ if(mode==='no'||!text)return null;
+ for(const L of LSETS){
+  const re=new RegExp(L.re.source,'g'),ms=[];let m;
+  while((m=re.exec(text)))ms.push({k:L.up?m[1].toUpperCase():m[1],i:m.index,e:re.lastIndex});
+  const a=ms.findIndex(x=>x.k===L.seq[0]);if(a<0)continue;
+  const seq=[ms[a]];let n=1;
+  for(let j=a+1;j<ms.length;j++)if(ms[j].k===L.seq[n]){seq.push(ms[j]);n++}
+  if(seq.length<2)continue;
+  const opts=seq.map((x,q)=>({k:x.k,show:L.show(x.k),t:text.slice(x.e,q+1<seq.length?seq[q+1].i:text.length).trim()}));
+  /* (1)(2)(3) 也可能是「小題」而不是選項：自動判斷時，題目像問句或太長就不當選項 */
+  if(L.num&&mode!=='yes'&&opts.some(o=>/[?？]\s*$/.test(o.t)||o.t.length>40))continue;
+  return {stem:text.slice(0,seq[0].i).trim(),opts};
+ }
+ return null;
 }
-function renderQ(el,text,prefix,letter,onRight){
- el.textContent='';const P=parseOptions(text);
+function renderQ(el,text,prefix,letter,onRight,mode){
+ el.textContent='';const P=parseOptions(text,mode);
  if(!P){el.textContent=(prefix||'')+(text||'（只有照片）');return}
  const st=document.createElement('div');st.textContent=(prefix||'')+P.stem;el.append(st);
  const box=document.createElement('div');box.className='opts';
  P.opts.forEach(o=>{
   const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=o.k;
   b.innerHTML='<span class="cb"></span><span class="ol"></span><span class="ot"></span>';
-  b.querySelector('.ol').textContent=`(${o.k})`;b.querySelector('.ot').textContent=o.t;
+  b.querySelector('.ol').textContent=o.show;b.querySelector('.ot').textContent=o.t;
   b.onclick=e=>{e.stopPropagation();
    if(box.classList.contains('done'))return;
-   if(!letter){box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');toast('這題還沒設定正確答案，可按「編輯」補上');return}
-   if(o.k===letter){b.classList.add('right');box.classList.add('done');celebrate();onRight&&onRight()}
+   if(!letter){box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');toast('這題還沒有正確答案，可到「編輯」設定或產生 AI 解答');return}
+   if(canon(o.k)===canon(letter)){b.classList.add('right');box.classList.add('done');celebrate();onRight&&onRight()}
    else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');toast('再想想看～')}};
   box.append(b)});
  el.append(box);
 }
-const letterOf=a=>{const m=String(a||'').match(/^\s*[（(]?\s*([A-Ha-h])(?![A-Za-z])\s*[)）]?/);return m?m[1].toUpperCase():''};
+const letterOf=a=>{const m=String(a||'').match(/^\s*[（(]?\s*([A-Ha-h1-9①②③④⑤⑥⑦⑧⑨⑩甲乙丙丁戊])(?![A-Za-z0-9])\s*[)）]?/);return m?m[1]:''};
 
 function card(it,mode,prefix){
  const d=document.createElement('div');d.className='card item';d.dataset.s=it.subject;
@@ -325,10 +352,13 @@ function card(it,mode,prefix){
  ${mode==='review'?'<div class="blank"></div>':''}
  ${mode==='list'?`<div class="noprint" style="margin-top:12px"><button class="b pr" data-a="p">⚡ 相似題練習${it.practice&&it.practice.length?`（已存 ${it.practice.length} 題）`:''}</button><div class="row"><button class="b g" data-a="s">看解答</button><button class="b g" data-a="e">編輯</button><button class="b g r" data-a="d">刪除</button></div></div>`:`<div class="noprint" style="margin-top:12px"><button class="b g" data-a="s" style="width:100%">看解答</button></div>`}`;
  const openSol=()=>{d.querySelector('.solbox').classList.add('open');d.querySelector('[data-a=s]').textContent='收起解答'};
- renderQ(d.querySelector('.q'),it.text,prefix,it.answer||'',openSol);
+ renderQ(d.querySelector('.q'),it.text,prefix,it.answer||(it.showAi?it.aiAnswer:'')||'',openSol,it.mc||'');
  const sb=d.querySelector('.sbody');
- if(it.answer){const a=document.createElement('div');a.innerHTML='<b>正確答案：</b><span></span>';a.lastChild.textContent=`(${it.answer})`;sb.append(a)}
- const s2=document.createElement('div');s2.innerHTML='<b>解法：</b><span></span>';s2.lastChild.textContent=it.solution||'（還沒有填寫解法，可按「編輯」補上）';sb.append(s2);
+ const addRow=(label,txt,cls)=>{const r=document.createElement('div');if(cls)r.className=cls;r.innerHTML='<b></b><span></span>';r.firstChild.textContent=label;r.lastChild.textContent=txt;sb.append(r)};
+ const hasAi=!!(it.showAi&&it.aiSolution);
+ if(it.answer)addRow('正確答案：',it.answer.length===1&&/[A-H]/.test(it.answer)?`(${it.answer})`:it.answer);
+ if(it.solution||!hasAi)addRow('解法：',it.solution||'（還沒有填寫解法，可按「編輯」補上，或在編輯裡產生 AI 解答）');
+ if(hasAi){addRow('🤖 AI 解答（僅供參考）：',(it.aiAnswer?`答案 ${it.aiAnswer}\n`:'')+it.aiSolution,'aisec')}
  d.querySelector('[data-a=m]').textContent=it.mastered?'↩ 重新練習':'✓ 標為已熟練';
  if(mode==='review'&&it.practice&&it.practice.length&&$('#withPrac').checked){const w=document.createElement('div');w.className='prac';
   it.practice.forEach((p,k)=>{const e=document.createElement('div');e.className='q';e.textContent=`相似題 ${k+1}：${p.question}`;w.append(e);
@@ -369,9 +399,9 @@ $('#printBtn').onclick=()=>print();
 /* ---------- add / edit ---------- */
 $('#subject').innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join('');
 function resetForm(){$('#keepImg').checked=$('#defKeep').checked;state.editId=null;state.imgBlob=null;state.imgData=null;state.crop=null;if(state.imgUrl)URL.revokeObjectURL(state.imgUrl);state.imgUrl=null;
- ['#text','#solution','#unit'].forEach(s=>$(s).value='');$('#answer').value='';$('#file').value='';$('#crop').style.display='none';$('#ocrRow').style.display='none';$('#sel').style.display='none';$('#preview').style.display='none';$('#formTitle').textContent='新增錯題'}
+ ['#text','#solution','#unit'].forEach(s=>$(s).value='');$('#answer').value='';$('#mc').value='';$('#aiSol').value='';$('#showAi').checked=false;state.aiAns='';showAiAns();$('#file').value='';$('#crop').style.display='none';$('#ocrRow').style.display='none';$('#sel').style.display='none';$('#preview').style.display='none';$('#formTitle').textContent='新增錯題'}
 $('#reset').onclick=resetForm;
-function edit(it){resetForm();state.editId=it.id;$('#formTitle').textContent='編輯錯題';$('#subject').value=it.subject;$('#exam').value=it.exam||'';$('#unit').value=it.unit||'';$('#text').value=it.text||'';$('#cause').value=it.cause;$('#solution').value=it.solution||'';$('#answer').value=it.answer||'';state.imgData=it.img||null;state.keep=it;$('#keepImg').checked=!!it.img;updPreview();show('add')}
+function edit(it){resetForm();state.editId=it.id;$('#formTitle').textContent='編輯錯題';$('#subject').value=it.subject;$('#exam').value=it.exam||'';$('#unit').value=it.unit||'';$('#text').value=it.text||'';$('#cause').value=it.cause;$('#solution').value=it.solution||'';$('#answer').value=it.answer||'';$('#mc').value=it.mc||'';$('#aiSol').value=it.aiSolution||'';$('#showAi').checked=!!it.showAi;state.aiAns=it.aiAnswer||'';showAiAns();state.imgData=it.img||null;state.keep=it;$('#keepImg').checked=!!it.img;updPreview();show('add')}
 function updPreview(){const p=$('#preview');const t=$('#text').value;p.style.display=t?'block':'none';p.textContent=t;math(p)}
 $('#text').oninput=updPreview;
 
@@ -428,7 +458,7 @@ $('#save').onclick=async()=>{
  if(keep&&state.imgUrl){const b=await croppedBlob();img=await blobToDataURL(b);
   if(img.length>650000){const bm=await createImageBitmap(b),cv=document.createElement('canvas'),k=.6;cv.width=bm.width*k;cv.height=bm.height*k;cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);img=cv.toDataURL('image/jpeg',.7)}}
  if(img&&img.length>750000){toast('照片太大，請框選較小的範圍');return}
- try{await put({id:state.editId||crypto.randomUUID(),subject:$('#subject').value,exam:$('#exam').value.trim(),unit:$('#unit').value.trim(),cause:$('#cause').value,text,solution:$('#solution').value.trim(),answer:$('#answer').value,img,mastered:old?old.mastered:false,practice:old?(old.practice||[]):[],created:old?old.created:Date.now(),by:auth.currentUser?.email||''})}catch(e){toast('儲存失敗：'+e.message);return}
+ try{await put({id:state.editId||crypto.randomUUID(),subject:$('#subject').value,exam:$('#exam').value.trim(),unit:$('#unit').value.trim(),cause:$('#cause').value,text,solution:$('#solution').value.trim(),answer:$('#answer').value,mc:$('#mc').value,aiSolution:$('#aiSol').value.trim(),aiAnswer:state.aiAns||'',showAi:$('#showAi').checked&&!!$('#aiSol').value.trim(),img,mastered:old?old.mastered:false,practice:old?(old.practice||[]):[],created:old?old.created:Date.now(),by:auth.currentUser?.email||''})}catch(e){toast('儲存失敗：'+e.message);return}
  const keepExam=$('#exam').value,keepSub=$('#subject').value;resetForm();$('#exam').value=keepExam;$('#subject').value=keepSub;
  toast('已儲存');show('list');
 };
@@ -448,6 +478,30 @@ $('#impBtn').onclick=()=>$('#imp').click();
 $('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const arr=JSON.parse(await f.text());for(const i of arr)await put(i);toast(`已匯入 ${arr.length} 題`);show('list')}
  catch(err){toast('匯入失敗：檔案格式不正確')}e.target.value=''};
+
+/* ---------- AI solution ---------- */
+const showAiAns=()=>{$('#aiAnsTxt').textContent=state.aiAns?`AI 判斷的答案：${state.aiAns}`:''};
+async function gem(parts,cfg){
+ const key=store.get('gkey');if(!key)throw new Error('請先到「設定」填入 Gemini API Key');
+ const model=store.get('gmodel','gemini-3.5-flash-lite');
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts}],generationConfig:cfg})});
+ const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+ return (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
+}
+$('#aiBtn').onclick=async()=>{
+ const text=$('#text').value.trim();
+ if(!text&&!state.imgBlob&&!state.imgData){toast('請先輸入題目文字或選擇照片');return}
+ const btn=$('#aiBtn');btn.disabled=true;btn.textContent='AI 解題中…';
+ try{
+  const parts=[{text:`你是台灣國中${$('#subject').value}老師。請解下面這題並給出正確答案。若是選擇題，answer 填正確選項的代號（例如 A 或 1），不是選擇題則 answer 填最終答案。solution 用繁體中文分步驟說明，數學式用 LaTeX（行內用 $...$）。若題目文字與圖片不一致，以圖片為準。\n單元：${$('#unit').value||'（未填）'}\n題目：\n${text||'（見圖片）'}`}];
+  let data=null;
+  if(state.imgUrl)data=await blobToB64(await croppedBlob());else if(state.imgData)data=state.imgData.split(',')[1];
+  if(data)parts.push({inlineData:{mimeType:'image/jpeg',data}});
+  const out=JSON.parse(await gem(parts,{temperature:.2,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{answer:{type:'STRING'},solution:{type:'STRING'}},required:['solution']}}));
+  $('#aiSol').value=out.solution||'';state.aiAns=out.answer||'';$('#showAi').checked=true;showAiAns();toast('AI 解答完成（僅供參考）');
+ }catch(e){toast('AI 解題失敗：'+e.message)}
+ btn.disabled=false;btn.textContent='產生 AI 解答';
+};
 
 /* ---------- similar practice ---------- */
 let pItem=null,pCur=[];
