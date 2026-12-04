@@ -60,26 +60,15 @@ button.b:disabled{opacity:.5}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px 18px;border-radius:18px;display:none;z-index:30;box-shadow:0 0 18px color-mix(in srgb,var(--pri) 55%,transparent);max-width:90vw;text-align:center;line-height:1.4}
 .blank{display:none}
 .prac{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-#login{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
-#login .card{max-width:340px;width:100%;padding:28px 20px}
-#login h2{margin:0 0 6px}
-#login .card{overflow:hidden}
-.swsvg{display:block;width:calc(100% + 40px);margin:-28px -20px 16px;height:auto}
-.swsvg .bx{transform:translateX(210px);animation:bx 3.4s linear infinite}
-.swsvg .by{transform:translateY(135px);animation:by 3.4s linear infinite}
-.swsvg .spin{animation:spin 1.2s linear infinite}
-.swsvg .net{transform-origin:210px 80px;animation:net 3.4s ease-out infinite}
-.swsvg .rimf{animation:rim 3.4s linear infinite}
-.swsvg .sparks circle{opacity:0;animation:spark 3.4s ease-out infinite}
-.swsvg .swt{opacity:0;transform-origin:96px 56px;animation:swt 3.4s ease-out infinite}
-@keyframes bx{0%{transform:translateX(40px)}52%{transform:translateX(210px)}100%{transform:translateX(210px)}}
-@keyframes by{0%{transform:translateY(205px);opacity:0;animation-timing-function:cubic-bezier(.15,.65,.4,1)}4%{opacity:1}28%{transform:translateY(24px);animation-timing-function:cubic-bezier(.55,0,.9,.6)}52%{transform:translateY(72px);animation-timing-function:ease-in}68%{transform:translateY(140px);animation-timing-function:ease-in}82%{transform:translateY(200px);animation-timing-function:ease-out}86%{transform:translateY(186px);animation-timing-function:ease-in}90%{transform:translateY(200px);opacity:1}97%{opacity:0}100%{transform:translateY(200px);opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes net{0%,50%{transform:scale(1,1)}56%{transform:scale(1.14,1.3)}64%{transform:scale(.93,.9)}72%{transform:scale(1.04,1.06)}80%,100%{transform:scale(1,1)}}
-@keyframes rim{0%,52%{stroke:#ff6a1a;filter:none}56%,62%{stroke:#ffd24d;filter:drop-shadow(0 0 7px #ffc72c)}72%,100%{stroke:#ff6a1a;filter:none}}
-@keyframes spark{0%,52%{opacity:0;transform:translate(0,0)}54%{opacity:1}72%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-@keyframes swt{0%,53%{opacity:0;transform:scale(.4)}58%{opacity:1;transform:scale(1.2)}64%{transform:scale(1)}84%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.swsvg *{animation:none!important}.swsvg .swt{opacity:1}}
+#bgl{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center 15%;background-repeat:no-repeat;display:none}
+#login{position:fixed;inset:0;background:var(--bgimg),var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#login.hasbg{background:transparent}
+.lbox{width:100%;max-width:340px}
+#login h2{margin:0 0 28px;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+#login .b{font-size:17px;padding:13px 26px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#login .hint{margin-top:16px;color:#e8eefc;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#login .hint:empty{display:none}
+body.out header,body.out main{visibility:hidden}
 
 #pm{position:fixed;inset:0;background:rgba(3,6,14,.82);z-index:15;overflow:auto;padding:12px;display:none}
 .sheet{max-width:760px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -111,6 +100,7 @@ button.b:disabled{opacity:.5}
 .aibox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:12px}
 .aisec{margin-top:8px;padding-top:8px;border-top:1px dotted var(--line)}
 @media print{
+ #bgl{display:none!important}
  .solbox{display:none!important}.solbox.print{display:block!important}
  .opt{border:0;background:#fff!important;color:#000;padding:2px 0;margin:2px 0;animation:none}.opt .cb{border-color:#000}.opt .ol{color:#000}
  .opt.right .cb::after,.opt.wrong .cb::after{content:''}.opt.right .cb,.opt.wrong .cb,.opt.sel .cb{background:#fff;border-color:#000}
@@ -123,33 +113,12 @@ button.b:disabled{opacity:.5}
 }
 </style>
 </head>
-<body>
-<div id="login"><div class="card">
- <svg class="swsvg" viewBox="0 0 320 230" aria-hidden="true">
-  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a44"/><stop offset="1" stop-color="#1d428a"/></linearGradient></defs>
-  <rect width="320" height="230" fill="url(#lg)"/>
-  <g fill="#ffc72c" opacity=".8"><circle cx="30" cy="30" r="1.6"/><circle cx="80" cy="60" r="1.2"/><circle cx="130" cy="22" r="1.5"/><circle cx="290" cy="40" r="1.4"/><circle cx="270" cy="120" r="1.2"/></g>
-  <path d="M0 214H320" stroke="#ffc72c" stroke-opacity=".7" stroke-width="2"/>
-  <path d="M0 214H320V230H0Z" fill="#0c1d48"/>
-  <rect x="170" y="12" width="80" height="56" rx="3" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2.5"/>
-  <rect x="196" y="36" width="28" height="20" fill="none" stroke="#ffc72c" stroke-width="2"/>
-  <path d="M184 78a26 7 0 0 1 52 0" fill="none" stroke="#ff6a1a" stroke-width="4"/>
-  <g class="bx"><g class="by"><g class="spin"><circle r="13" fill="#f97316" stroke="#1f1208" stroke-width="1.8"/><path d="M-13 0H13M0 -13V13M-9 -9Q0 0 -9 9M9 -9Q0 0 9 9" stroke="#1f1208" stroke-width="1.5" fill="none"/></g></g></g>
-  <g class="net" stroke="#fff" stroke-opacity=".85" stroke-width="1.3" fill="none">
-   <path d="M184 80L197 126M194 83L202 127M204 85L207 128M214 85L213 128M224 83L218 127M234 80L223 126"/>
-   <path d="M188 92Q210 99 232 92M191 104Q210 110 229 104M195 116Q210 121 225 116"/>
-  </g>
-  <path class="rimf" d="M184 78a26 7 0 0 0 52 0" fill="none" stroke="#ff6a1a" stroke-width="4"/>
-  <g class="sparks" fill="#ffc72c">
-   <circle style="--dx:-34px;--dy:-26px" cx="210" cy="78" r="2.6"/><circle style="--dx:34px;--dy:-30px" cx="210" cy="78" r="2.6"/>
-   <circle style="--dx:-46px;--dy:6px" cx="210" cy="78" r="2"/><circle style="--dx:46px;--dy:4px" cx="210" cy="78" r="2"/>
-   <circle style="--dx:-14px;--dy:-44px" cx="210" cy="78" r="2.2"/><circle style="--dx:16px;--dy:-46px" cx="210" cy="78" r="2.2"/>
-  </g>
-  <text class="swt" x="96" y="64" text-anchor="middle" font-size="25" font-weight="900" fill="#ffc72c" stroke="#08122b" stroke-width="3" paint-order="stroke">三分命中！</text>
- </svg>
- <h2>🏀 我是Curry</h2>
- <p class="hint" id="loginMsg">請用家人的 Google 帳號登入，錯題會自動存到雲端。</p>
+<body class="out">
+<div id="bgl"></div>
+<div id="login"><div class="lbox">
+ <h2>每日訓練我會變Curry</h2>
  <button class="b" id="loginBtn">使用 Google 登入</button>
+ <p class="hint" id="loginMsg"></p>
 </div></div>
 <header>
  <div class="bar"><h1><span id="hi"></span> <span id="h1" class="gt"></span></h1><div class="hud"><span class="lv" id="lv">Lv.1</span><span id="count"></span></div></div>
@@ -223,6 +192,12 @@ button.b:disabled{opacity:.5}
 </section>
 
 <section class="view" id="v-set">
+ <div class="card"><b>🖼️ 首頁背景照片</b>
+  <div class="hint">選一張你自己的照片當背景。照片只存在這支手機的瀏覽器，不會上傳到網路或 GitHub，僅供個人使用。</div>
+  <label>照片</label><input type="file" id="bgFile" accept="image/*">
+  <label>背景變暗程度（越暗，文字越容易閱讀）</label><input type="range" id="bgDim" min="20" max="90" value="55" style="padding:0">
+  <div class="row" style="margin-top:10px"><button class="b" id="bgSet">套用背景</button><button class="b g" id="bgClear">恢復預設</button></div>
+ </div>
  <div class="card"><b>🏆 球星牆</b>
   <div class="hint">上傳你喜歡的球星照片，會顯示在首頁，標成「已熟練」時還會跳出來幫你慶祝。照片只存在這支手機的瀏覽器，不會上傳到網路或 GitHub，僅供個人使用。最多 6 張。</div>
   <label>照片</label><input type="file" id="starFile" accept="image/*">
@@ -577,6 +552,24 @@ function celebrate(){
 }
 applyTheme();renderStars();
 
+/* custom background photo: chosen by the user, kept only in this browser */
+function applyBg(){
+ const d=store.get('bg'),dim=(+store.get('bgdim','55'))/100,el=$('#bgl');
+ $('#login').classList.toggle('hasbg',!!d);
+ if(!d){el.style.display='none';return}
+ el.style.backgroundImage=`linear-gradient(rgba(8,18,43,${dim}),rgba(8,18,43,${Math.min(.96,dim+.15)})),url("${d}")`;el.style.display='block';
+}
+$('#bgDim').value=store.get('bgdim','55');
+$('#bgDim').oninput=()=>{store.set('bgdim',$('#bgDim').value);applyBg()};
+$('#bgSet').onclick=async()=>{
+ const f=$('#bgFile').files[0];if(!f){toast('請先選一張照片');return}
+ const d=await blobToDataURL(await shrink(f,1200));
+ try{localStorage.setItem('bg',d)}catch(e){toast('空間不足，請選小一點的照片');return}
+ $('#bgFile').value='';applyBg();toast('背景已套用');
+};
+$('#bgClear').onclick=()=>{try{localStorage.removeItem('bg')}catch(e){}applyBg();toast('已恢復預設背景')};
+applyBg();
+
 /* ---------- auth + init ---------- */
 if(!FIREBASE_CONFIG.projectId){$('#loginMsg').textContent='尚未設定 Firebase：請依說明把設定貼進檔案開頭的 FIREBASE_CONFIG。';$('#loginBtn').style.display='none'}
 else{
@@ -585,9 +578,9 @@ else{
  $('#loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>toast('登入失敗：'+e.message));
  $('#logout').onclick=()=>signOut(auth);
  onAuthStateChanged(auth,async u=>{
-  if(!u){$('#login').style.display='flex';items=[];return}
+  if(!u){$('#login').style.display='flex';document.body.classList.add('out');items=[];return}
   try{const snap=await getDocs(collection(db,COL));items=snap.docs.map(d=>d.data());
-   $('#login').style.display='none';$('#who').textContent='目前登入：'+u.email;renderList()}
+   $('#login').style.display='none';document.body.classList.remove('out');$('#who').textContent='目前登入：'+u.email;renderList()}
   catch(e){$('#loginMsg').textContent='沒有權限讀取資料：此帳號可能不在允許名單內（'+u.email+'）。';signOut(auth)}
  });
 }
