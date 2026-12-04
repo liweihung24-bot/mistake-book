@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>錯題本</title>
+<meta name="theme-color" content="#08122b">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#08122b;--card:#0f1d42;--field:#0a1633;--ink:#eef3ff;--mute:#9fb0d6;--line:#233a73;--pri:#ffc72c;--pri2:#e8a400;--pri-ink:#1b1400;--acc:#4d8dff;--ok:#4ade80;--bad:#f43f5e;--hbg:rgba(8,18,43,.92);--shadow:rgba(0,0,0,.4);
+ --bgimg:radial-gradient(900px 420px at 85% -8%,rgba(255,199,44,.16),transparent 60%),radial-gradient(800px 420px at -10% 5%,rgba(29,66,138,.55),transparent 60%),repeating-linear-gradient(90deg,rgba(255,199,44,.035) 0 2px,transparent 2px 46px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;min-height:100vh;background:var(--bgimg),var(--bg);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;background:var(--hbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 6px;gap:10px}
+h1{font-size:20px;margin:0;letter-spacing:2px;white-space:nowrap}
+.gt{background:linear-gradient(90deg,var(--pri),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hud{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.lv{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--pri-ink);font-weight:800;border-radius:6px;padding:0 8px;white-space:nowrap}
+.xpw{max-width:760px;margin:0 auto;padding:0 16px 8px}
+.xp{height:5px;background:var(--line);border-radius:5px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--acc));box-shadow:0 0 10px var(--pri);transition:width .6s}
+nav{max-width:760px;margin:auto;display:flex;padding:0 8px}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;font-size:15px;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--pri);border-color:var(--pri);font-weight:700;text-shadow:0 0 12px color-mix(in srgb,var(--pri) 55%,transparent)}
+main{max-width:760px;margin:auto;padding:16px}
+.hero{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;box-shadow:0 4px 18px var(--shadow)}
+.hero svg{display:block;width:100%;height:auto}
+.hero .cap{position:absolute;left:14px;top:12px;max-width:58%;color:#fff;font-weight:800;font-size:17px;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px var(--shadow)}
+.item{border-left:4px solid var(--sc,var(--line))}
+.item[data-s=國文]{--sc:#fb923c}.item[data-s=英文]{--sc:#a78bfa}.item[data-s=數學]{--sc:#22d3ee}.item[data-s=自然]{--sc:#4ade80}.item[data-s=社會]{--sc:#facc15}.item[data-s=其他]{--sc:#94a3b8}
+.item .tag:first-child{color:var(--sc);border-color:var(--sc);font-weight:700}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button.b{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--pri-ink);border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.b.g{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+button.b.r,button.b.g.r{background:rgba(244,63,94,.12);color:#f43f5e;border:1px solid rgba(244,63,94,.5)}
+button.b.pr{width:100%;margin-bottom:8px;background:linear-gradient(135deg,var(--acc),var(--pri));color:var(--pri-ink)}
+button.b:disabled{opacity:.5}
+.item .row button{padding:8px 4px;font-size:14px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:99px;padding:4px 14px;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--pri-ink);border-color:transparent;font-weight:700;box-shadow:0 0 12px color-mix(in srgb,var(--pri) 45%,transparent)}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:0 8px}
+.q{white-space:pre-wrap;word-break:break-word}
+.sol{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;white-space:pre-wrap}
+.sol b{color:var(--ok)}
+.item img{max-width:100%;border-radius:8px;border:1px solid var(--line);margin:8px 0}
+.crop{position:relative;touch-action:none;user-select:none;margin:8px 0;line-height:0}
+.crop img{width:100%;border-radius:8px}
+.sel{position:absolute;border:2px solid var(--pri);background:color-mix(in srgb,var(--pri) 20%,transparent);display:none}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.hint{font-size:13px;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px 18px;border-radius:99px;display:none;z-index:30;box-shadow:0 0 18px color-mix(in srgb,var(--pri) 55%,transparent);white-space:nowrap}
+.blank{display:none}
+.prac{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+#login{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#login .card{max-width:340px;width:100%;padding:28px 20px}
+#login h2{margin:0 0 6px}
+#pm{position:fixed;inset:0;background:rgba(3,6,14,.82);z-index:15;overflow:auto;padding:12px;display:none}
+.sheet{max-width:760px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.katex{color:inherit}
+.stars{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;margin-bottom:6px}
+.stars figure{margin:0;flex:0 0 auto;width:92px;text-align:center}
+.stars img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid var(--pri);box-shadow:0 0 14px color-mix(in srgb,var(--pri) 45%,transparent)}
+.stars figcaption{font-size:13px;font-weight:700;margin-top:4px;color:var(--pri)}
+.srow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.srow img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pri)}
+.srow span{flex:1}
+#pop{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(3,8,24,.75);z-index:35;color:#fff;text-align:center}
+#pop img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--pri);box-shadow:0 0 34px var(--pri)}
+#pop b{font-size:28px;color:var(--pri)}
+.opts{margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;margin-top:8px;font:inherit;cursor:pointer}
+.opt .cb{flex:0 0 22px;height:22px;border:2px solid var(--mute);border-radius:6px;margin-top:2px;position:relative}
+.opt .ol{font-weight:700;color:var(--pri)}
+.opt .ot{flex:1;word-break:break-word}
+.opt.sel{border-color:var(--pri)}.opt.sel .cb{background:var(--pri);border-color:var(--pri)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--field))}
+.opt.right .cb{background:var(--ok);border-color:var(--ok)}
+.opt.right .cb::after{content:'✓';position:absolute;inset:0;color:#04210f;font-size:16px;line-height:18px;text-align:center;font-weight:800}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--field));animation:shake .35s}
+.opt.wrong .cb{border-color:var(--bad)}
+.opt.wrong .cb::after{content:'✕';position:absolute;inset:0;color:var(--bad);font-size:15px;line-height:18px;text-align:center;font-weight:800}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.solbox{display:none}.solbox.open{display:block}
+@media print{
+ .solbox{display:none!important}.solbox.print{display:block!important}
+ .opt{border:0;background:#fff!important;color:#000;padding:2px 0;margin:2px 0;animation:none}.opt .cb{border-color:#000}.opt .ol{color:#000}
+ .opt.right .cb::after,.opt.wrong .cb::after{content:''}.opt.right .cb,.opt.wrong .cb,.opt.sel .cb{background:#fff;border-color:#000}
+ :root{--bg:#fff;--card:#fff;--field:#fff;--ink:#000;--mute:#444;--line:#999;--ok:#000}
+ header,.noprint,#toast,#pm{display:none!important}
+ body{background:#fff!important;color:#000}
+ .card{background:#fff!important;box-shadow:none;border:0;border-bottom:1px solid #999;border-radius:0;page-break-inside:avoid}
+ .item{border-left:0}.item .tag:first-child{color:#000;border-color:#999}
+ .blank{display:block;height:180px}.view{display:none!important}#v-review{display:block!important}
+}
+</style>
+</head>
+<body>
+<div id="login"><div class="card">
+ <h2>🏀 我是Curry</h2>
+ <p class="hint" id="loginMsg">請用家人的 Google 帳號登入，錯題會自動存到雲端。</p>
+ <button class="b" id="loginBtn">使用 Google 登入</button>
+</div></div>
+<header>
+ <div class="bar"><h1><span id="hi"></span> <span id="h1" class="gt"></span></h1><div class="hud"><span class="lv" id="lv">Lv.1</span><span id="count"></span></div></div>
+ <div class="xpw"><div class="xp"><i id="xpbar"></i></div></div>
+ <nav id="nav">
+  <button data-v="list" class="on">錯題</button>
+  <button data-v="add">新增</button>
+  <button data-v="review">複習</button>
+  <button data-v="set">設定</button>
+ </nav>
+</header>
+<main>
+
+<section class="view on" id="v-list">
+ <div class="hero" id="hero"></div>
+ <div class="stars" id="stars"></div>
+ <div class="chips" id="fSubject"></div>
+ <select id="fExam" style="margin-bottom:12px"></select>
+ <div id="list"></div>
+</section>
+
+<section class="view" id="v-add">
+ <div class="card">
+  <b id="formTitle">新增錯題</b>
+  <label>1. 拍照或選擇考卷照片</label>
+  <input type="file" id="file" accept="image/*">
+  <div class="hint">手機可直接拍照；拖曳照片可框選要辨識的那一題。</div>
+  <div class="crop" id="crop" style="display:none"><img id="cropImg" alt=""><div class="sel" id="sel"></div></div>
+  <div class="row noprint" id="ocrRow" style="display:none">
+   <button class="b" id="ocrBtn">辨識文字（含數學式）</button>
+   <button class="b g" id="clearSel">取消框選</button>
+  </div>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:var(--ink);font-size:14px"><input type="checkbox" id="keepImg" style="width:auto;margin-top:5px"><span>保留題目照片<br><span class="hint">不勾選就只存文字，比較省雲端空間。辨識文字時仍會用到照片，辨識完不會留下。</span></span></label>
+  <div class="row">
+   <div><label>科目</label><select id="subject"></select></div>
+   <div><label>考試名稱</label><input id="exam" list="examList" placeholder="例：第一次段考"><datalist id="examList"></datalist></div>
+  </div>
+  <label>單元／章節</label><input id="unit" placeholder="例：一元二次方程式">
+  <label>題目文字（可修改，數學式用 $...$）</label>
+  <textarea id="text"></textarea>
+  <div class="card q" id="preview" style="display:none;margin-top:8px"></div>
+  <label>錯誤原因</label>
+  <select id="cause"><option>計算錯誤</option><option>觀念不清</option><option>粗心看錯</option><option>不會做</option><option>時間不夠</option><option>其他</option></select>
+  <label>正確答案（選擇題才需要，點選項時用來判斷對錯）</label>
+  <select id="answer"><option value="">未設定／非選擇題</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+  <label>正確解法／筆記</label><textarea id="solution"></textarea>
+  <div class="row" style="margin-top:14px"><button class="b" id="save">儲存</button><button class="b g" id="reset">清除</button></div>
+ </div>
+</section>
+
+<section class="view" id="v-review">
+ <div class="card noprint">
+  <div class="chips" id="rSubject"></div>
+  <label><input type="checkbox" id="onlyOpen" checked style="width:auto"> 只顯示尚未熟練</label>
+  <label><input type="checkbox" id="withSol" style="width:auto"> 列印時附上解法／答案</label>
+  <label><input type="checkbox" id="withPrac" style="width:auto" checked> 列印時附上相似題（需先在「錯題」頁產生並儲存）</label>
+  <button class="b" id="printBtn" style="margin-top:10px">列印重練卷</button>
+ </div>
+ <div id="reviewList"></div>
+</section>
+
+<section class="view" id="v-set">
+ <div class="card"><b>🏆 球星牆</b>
+  <div class="hint">上傳你喜歡的球星照片，會顯示在首頁，標成「已熟練」時還會跳出來幫你慶祝。照片只存在這支手機的瀏覽器，不會上傳到網路或 GitHub，僅供個人使用。最多 6 張。</div>
+  <label>照片</label><input type="file" id="starFile" accept="image/*">
+  <label>名字（可不填）</label><input id="starName" placeholder="例：Curry">
+  <button class="b" id="starAdd" style="margin-top:10px">加入球星牆</button>
+  <div id="starList"></div>
+ </div>
+ <div class="card">
+  <b>Gemini API Key（圖片轉文字用）</b>
+  <div class="hint">到 aistudio.google.com 免費申請。金鑰只存在這支手機的瀏覽器，不會上傳到本網站。</div>
+  <label>API Key</label><input id="key" type="password" autocomplete="off">
+  <label>模型</label><input id="model" value="gemini-3.5-flash-lite">
+  <button class="b" id="saveSet" style="margin-top:10px">儲存設定</button>
+ </div>
+ <div class="card">
+  <b>帳號</b>
+  <div class="hint" id="who"></div>
+  <button class="b g" id="logout" style="margin-top:10px">登出</button>
+ </div>
+ <div class="card">
+  <b>照片儲存</b>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="defKeep" style="width:auto"> 新增錯題時，預設保留題目照片</label>
+  <div class="hint">每題仍可在新增或編輯時個別決定。編輯舊題目時取消勾選「保留題目照片」，就能刪除已存的照片。</div>
+ </div>
+ <div class="card">
+  <b>備份與還原</b>
+  <div class="hint">資料已自動存到雲端。這裡可另外下載一份備份檔，以防萬一。</div>
+  <div class="row" style="margin-top:10px"><button class="b g" id="exp">匯出備份</button><button class="b g" id="impBtn">匯入備份</button></div>
+  <input type="file" id="imp" accept=".json" style="display:none">
+ </div>
+</section>
+
+</main>
+<div id="pm"><div class="sheet">
+ <div class="row" style="align-items:center"><b style="flex:1">⚡ 相似題練習</b><button class="b g" id="pClose" style="flex:0 0 auto">關閉</button></div>
+ <div class="hint" style="margin:6px 0 10px">由 AI 依原題出題，答案與解法請再對照課本或老師確認。</div>
+ <div id="pList"></div>
+ <div class="row"><button class="b" id="pGen">再出一批</button><button class="b g" id="pSave">存到這題</button></div>
+</div></div>
+<div id="pop"><img id="popImg" alt=""><b id="popTxt"></b><span id="popName"></span></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,collection,doc,getDocs,setDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ★ 把 Firebase 控制台給你的設定貼在這裡（這些不是機密） */
+const FIREBASE_CONFIG={apiKey:"AIzaSyA4Fgrf_sQGRej5Kac_ih3wcZohYK-b9X4",authDomain:"mistake-book-c5d64.firebaseapp.com",projectId:"mistake-book-c5d64",appId:"1:392477541562:web:c5058a37abe4b25fa52e83"};
+
+const $=s=>document.querySelector(s);
+const SUBJECTS=['國文','英文','數學','自然','社會','其他'];
+const state={theme:'warriors',subject:'全部',exam:'全部',rSubject:'全部',editId:null,imgBlob:null,imgData:null,imgUrl:null,crop:null};
+
+/* ---------- storage ---------- */
+const store={get(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let db,auth,items=[];
+const COL='mistakes';
+const all=async()=>items;
+async function put(o){await setDoc(doc(db,COL,o.id),o);const k=items.findIndex(x=>x.id===o.id);k<0?items.push(o):items[k]=o}
+async function del(id){await deleteDoc(doc(db,COL,id));items=items.filter(x=>x.id!==id)}
+
+/* ---------- helpers ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2500)}
+function math(el){try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}catch(e){}}
+function chips(box,cur,list,on){box.innerHTML='';list.forEach(n=>{const b=document.createElement('button');b.className='chip'+(n===cur?' on':'');b.textContent=n;b.onclick=()=>on(n);box.append(b)})}
+const blobToDataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+const blobToB64=async b=>(await blobToDataURL(b)).split(',')[1];
+
+/* ---------- nav ---------- */
+$('#nav').onclick=e=>{const v=e.target.dataset.v;if(v)show(v)};
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='list')renderList();if(v==='review')renderReview();scrollTo(0,0)}
+
+/* ---------- list ---------- */
+function updateHud(its){const m=its.filter(i=>i.mastered).length;{const lv=Math.floor(m/5)+1,R=THEMES[state.theme].ranks;$('#lv').textContent='Lv.'+lv+' '+R[Math.min(lv-1,R.length-1)]}$('#count').textContent=`已征服 ${m}/${its.length}`;$('#xpbar').style.width=Math.max(4,(m%5)/5*100)+'%'}
+/* ---------- clickable options ---------- */
+function parseOptions(text){
+ const re=/[(（]\s*([A-Ha-h])\s*[)）]/g,ms=[];let m;
+ while((m=re.exec(text||'')))ms.push({k:m[1].toUpperCase(),i:m.index,e:re.lastIndex});
+ const a=ms.findIndex(x=>x.k==='A');if(a<0)return null;
+ const seq=[ms[a]];let want='B';
+ for(let j=a+1;j<ms.length;j++)if(ms[j].k===want){seq.push(ms[j]);want=String.fromCharCode(want.charCodeAt(0)+1)}
+ if(seq.length<2)return null;
+ return {stem:text.slice(0,seq[0].i).trim(),opts:seq.map((x,n)=>({k:x.k,t:text.slice(x.e,n+1<seq.length?seq[n+1].i:text.length).trim()}))};
+}
+function renderQ(el,text,prefix,letter,onRight){
+ el.textContent='';const P=parseOptions(text);
+ if(!P){el.textContent=(prefix||'')+(text||'（只有照片）');return}
+ const st=document.createElement('div');st.textContent=(prefix||'')+P.stem;el.append(st);
+ const box=document.createElement('div');box.className='opts';
+ P.opts.forEach(o=>{
+  const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=o.k;
+  b.innerHTML='<span class="cb"></span><span class="ol"></span><span class="ot"></span>';
+  b.querySelector('.ol').textContent=`(${o.k})`;b.querySelector('.ot').textContent=o.t;
+  b.onclick=e=>{e.stopPropagation();
+   if(box.classList.contains('done'))return;
+   if(!letter){box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');toast('這題還沒設定正確答案，可按「編輯」補上');return}
+   if(o.k===letter){b.classList.add('right');box.classList.add('done');celebrate();onRight&&onRight()}
+   else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');toast('再想想看～')}};
+  box.append(b)});
+ el.append(box);
+}
+const letterOf=a=>{const m=String(a||'').match(/^\s*[（(]?\s*([A-Ha-h])(?![A-Za-z])\s*[)）]?/);return m?m[1].toUpperCase():''};
+
+function card(it,mode,prefix){
+ const d=document.createElement('div');d.className='card item';d.dataset.s=it.subject;
+ const url=it.img||'';
+ d.innerHTML=`<div class="meta"><span class="tag">${SUBICON[it.subject]||''} ${it.subject}</span><span>${esc(it.exam||'')}</span><span>${esc(it.unit||'')}</span><span class="tag">${it.cause||''}</span>${it.mastered?'<span class="tag" style="color:var(--ok)">已熟練</span>':''}</div>
+ <div class="q"></div>${url?`<img src="${url}" alt="題目照片">`:''}
+ <div class="sol solbox ${mode==='review'&&$('#withSol').checked?'print':''}"><div class="sbody"></div><button class="b g noprint" data-a="m" style="margin-top:10px"></button></div>
+ ${mode==='review'?'<div class="blank"></div>':''}
+ ${mode==='list'?`<div class="noprint" style="margin-top:12px"><button class="b pr" data-a="p">⚡ 相似題練習${it.practice&&it.practice.length?`（已存 ${it.practice.length} 題）`:''}</button><div class="row"><button class="b g" data-a="s">看解答</button><button class="b g" data-a="e">編輯</button><button class="b g r" data-a="d">刪除</button></div></div>`:`<div class="noprint" style="margin-top:12px"><button class="b g" data-a="s" style="width:100%">看解答</button></div>`}`;
+ const openSol=()=>{d.querySelector('.solbox').classList.add('open');d.querySelector('[data-a=s]').textContent='收起解答'};
+ renderQ(d.querySelector('.q'),it.text,prefix,it.answer||'',openSol);
+ const sb=d.querySelector('.sbody');
+ if(it.answer){const a=document.createElement('div');a.innerHTML='<b>正確答案：</b><span></span>';a.lastChild.textContent=`(${it.answer})`;sb.append(a)}
+ const s2=document.createElement('div');s2.innerHTML='<b>解法：</b><span></span>';s2.lastChild.textContent=it.solution||'（還沒有填寫解法，可按「編輯」補上）';sb.append(s2);
+ d.querySelector('[data-a=m]').textContent=it.mastered?'↩ 重新練習':'✓ 標為已熟練';
+ if(mode==='review'&&it.practice&&it.practice.length&&$('#withPrac').checked){const w=document.createElement('div');w.className='prac';
+  it.practice.forEach((p,k)=>{const e=document.createElement('div');e.className='q';e.textContent=`相似題 ${k+1}：${p.question}`;w.append(e);
+   if($('#withSol').checked){const a=document.createElement('div');a.className='sol';a.textContent=`答案：${p.answer}　${p.solution||''}`;w.append(a)}
+   const bl=document.createElement('div');bl.className='blank';w.append(bl)});d.append(w)}
+ d.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
+  if(a==='s'){const o=d.querySelector('.solbox').classList.toggle('open');e.target.textContent=o?'收起解答':'看解答'}
+  if(a==='m'){it.mastered=!it.mastered;await put(it);if(it.mastered)celebrate();updateHud(items);mode==='list'?renderList():renderReview()}
+  if(a==='d'&&confirm('確定刪除這題？')){await del(it.id);renderList()}
+  if(a==='e')edit(it);if(a==='p')openPractice(it)};
+ math(d);return d;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function renderList(){
+ const items=(await all()).sort((a,b)=>b.created-a.created);
+ updateHud(items);
+ const subs=['全部',...SUBJECTS.filter(s=>items.some(i=>i.subject===s))];
+ chips($('#fSubject'),state.subject,subs,n=>{state.subject=n;state.exam='全部';renderList()});
+ const exams=['全部',...new Set(items.filter(i=>state.subject==='全部'||i.subject===state.subject).map(i=>i.exam).filter(Boolean))];
+ const fe=$('#fExam');fe.innerHTML=exams.map(e=>`<option ${e===state.exam?'selected':''}>${esc(e)}</option>`).join('');fe.onchange=()=>{state.exam=fe.value;renderList()};
+ $('#examList').innerHTML=[...new Set(items.map(i=>i.exam).filter(Boolean))].map(e=>`<option value="${esc(e)}">`).join('');
+ const box=$('#list');box.innerHTML='';
+ const f=items.filter(i=>(state.subject==='全部'||i.subject===state.subject)&&(state.exam==='全部'||i.exam===state.exam));
+ if(!f.length)box.innerHTML=`<div class="empty"><div style="font-size:48px">${THEMES[state.theme].empty}</div>還沒有錯題，點上方「新增」開始整理</div>`;
+ f.forEach(i=>box.append(card(i,'list')));
+}
+async function renderReview(){
+ const items=(await all()).sort((a,b)=>a.subject.localeCompare(b.subject)||b.created-a.created);
+ chips($('#rSubject'),state.rSubject,['全部',...SUBJECTS],n=>{state.rSubject=n;renderReview()});
+ const box=$('#reviewList');box.innerHTML='';
+ const f=items.filter(i=>(state.rSubject==='全部'||i.subject===state.rSubject)&&(!$('#onlyOpen').checked||!i.mastered));
+ if(!f.length)box.innerHTML='<div class="empty">沒有需要複習的題目 🎉</div>';
+ f.forEach((i,n)=>box.append(card(i,'review',`【${n+1}】 `)));
+}
+$('#onlyOpen').onchange=$('#withSol').onchange=$('#withPrac').onchange=renderReview;
+$('#printBtn').onclick=()=>print();
+
+/* ---------- add / edit ---------- */
+$('#subject').innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join('');
+function resetForm(){$('#keepImg').checked=$('#defKeep').checked;state.editId=null;state.imgBlob=null;state.imgData=null;state.crop=null;if(state.imgUrl)URL.revokeObjectURL(state.imgUrl);state.imgUrl=null;
+ ['#text','#solution','#unit'].forEach(s=>$(s).value='');$('#answer').value='';$('#file').value='';$('#crop').style.display='none';$('#ocrRow').style.display='none';$('#sel').style.display='none';$('#preview').style.display='none';$('#formTitle').textContent='新增錯題'}
+$('#reset').onclick=resetForm;
+function edit(it){resetForm();state.editId=it.id;$('#formTitle').textContent='編輯錯題';$('#subject').value=it.subject;$('#exam').value=it.exam||'';$('#unit').value=it.unit||'';$('#text').value=it.text||'';$('#cause').value=it.cause;$('#solution').value=it.solution||'';$('#answer').value=it.answer||'';state.imgData=it.img||null;state.keep=it;$('#keepImg').checked=!!it.img;updPreview();show('add')}
+function updPreview(){const p=$('#preview');const t=$('#text').value;p.style.display=t?'block':'none';p.textContent=t;math(p)}
+$('#text').oninput=updPreview;
+
+async function shrink(file,max=1400){
+ const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.8));
+}
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#keepImg').checked=$('#defKeep').checked;
+ state.imgBlob=await shrink(f);state.crop=null;$('#sel').style.display='none';
+ if(state.imgUrl)URL.revokeObjectURL(state.imgUrl);state.imgUrl=URL.createObjectURL(state.imgBlob);
+ $('#cropImg').src=state.imgUrl;$('#crop').style.display='block';$('#ocrRow').style.display='flex'};
+
+/* drag-to-crop */
+(()=>{const box=$('#crop'),sel=$('#sel');let sx,sy,on=false;
+ const pos=e=>{const r=box.getBoundingClientRect();return[Math.min(Math.max(e.clientX-r.left,0),r.width),Math.min(Math.max(e.clientY-r.top,0),r.height)]};
+ box.onpointerdown=e=>{on=true;box.setPointerCapture(e.pointerId);[sx,sy]=pos(e);sel.style.display='block'};
+ box.onpointermove=e=>{if(!on)return;const[x,y]=pos(e);const l=Math.min(x,sx),t=Math.min(y,sy),w=Math.abs(x-sx),h=Math.abs(y-sy);Object.assign(sel.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});state.crop={l,t,w,h,bw:box.clientWidth,bh:box.clientHeight}};
+ box.onpointerup=()=>{on=false;if(state.crop&&(state.crop.w<20||state.crop.h<20)){state.crop=null;sel.style.display='none'}};
+ $('#clearSel').onclick=()=>{state.crop=null;sel.style.display='none'};
+})();
+async function croppedBlob(){
+ if(!state.crop)return state.imgBlob;
+ const bmp=await createImageBitmap(state.imgBlob),c=state.crop,kx=bmp.width/c.bw,ky=bmp.height/c.bh;
+ const cv=document.createElement('canvas');cv.width=c.w*kx;cv.height=c.h*ky;
+ cv.getContext('2d').drawImage(bmp,c.l*kx,c.t*ky,c.w*kx,c.h*ky,0,0,cv.width,cv.height);
+ return new Promise(r=>cv.toBlob(r,'image/jpeg',.8));
+}
+
+/* ---------- OCR via Gemini ---------- */
+$('#ocrBtn').onclick=async()=>{
+ const key=store.get('gkey');if(!key){toast('請先到「設定」填入 Gemini API Key');show('set');return}
+ const btn=$('#ocrBtn');btn.disabled=true;btn.textContent='辨識中…';
+ try{
+  const blob=await croppedBlob();const data=await blobToB64(blob);
+  const prompt='請辨識圖片中的考卷題目文字，使用繁體中文輸出。所有數學式、分數、根號、指數、幾何符號都要轉成 LaTeX，行內用 $...$ 包住，獨立公式用 $$...$$。保留題號與選項(A)(B)(C)(D)。忽略手寫答案、紅筆批改與分數。只輸出題目文字，不要任何說明。';
+  const model=store.get('gmodel','gemini-3.5-flash-lite');
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:'image/jpeg',data}}]}],generationConfig:{temperature:0}})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('沒有辨識到文字');
+  $('#text').value=t;updPreview();toast('辨識完成，請確認文字是否正確');
+ }catch(err){toast('辨識失敗：'+err.message)}
+ btn.disabled=false;btn.textContent='辨識文字（含數學式）';
+};
+
+$('#save').onclick=async()=>{
+ const text=$('#text').value.trim();
+ const keep=$('#keepImg').checked;
+ if(!text&&!(keep&&(state.imgBlob||state.imgData))){toast(keep?'請至少拍照或輸入題目':'沒有保留照片時，請輸入題目文字（可先按「辨識文字」）');return}
+ const old=state.editId?state.keep:null;
+ let img=keep?(state.imgData||null):null;
+ if(keep&&state.imgUrl){const b=await croppedBlob();img=await blobToDataURL(b);
+  if(img.length>650000){const bm=await createImageBitmap(b),cv=document.createElement('canvas'),k=.6;cv.width=bm.width*k;cv.height=bm.height*k;cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);img=cv.toDataURL('image/jpeg',.7)}}
+ if(img&&img.length>750000){toast('照片太大，請框選較小的範圍');return}
+ try{await put({id:state.editId||crypto.randomUUID(),subject:$('#subject').value,exam:$('#exam').value.trim(),unit:$('#unit').value.trim(),cause:$('#cause').value,text,solution:$('#solution').value.trim(),answer:$('#answer').value,img,mastered:old?old.mastered:false,practice:old?(old.practice||[]):[],created:old?old.created:Date.now(),by:auth.currentUser?.email||''})}catch(e){toast('儲存失敗：'+e.message);return}
+ const keepExam=$('#exam').value,keepSub=$('#subject').value;resetForm();$('#exam').value=keepExam;$('#subject').value=keepSub;
+ toast('已儲存');show('list');
+};
+
+/* ---------- settings / backup ---------- */
+$('#defKeep').checked=store.get('defkeep','1')==='1';$('#keepImg').checked=$('#defKeep').checked;
+$('#defKeep').onchange=()=>store.set('defkeep',$('#defKeep').checked?'1':'0');
+$('#key').value=store.get('gkey');$('#model').value=store.get('gmodel','gemini-3.5-flash-lite');
+$('#saveSet').onclick=()=>{store.set('gkey',$('#key').value.trim());store.set('gmodel',$('#model').value.trim()||'gemini-3.5-flash-lite');toast('設定已儲存')};
+$('#exp').onclick=async()=>{
+ const out=[];
+ for(const i of await all())out.push(i);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));
+ a.download=`錯題本備份-${new Date().toISOString().slice(0,10)}.json`;a.click();
+};
+$('#impBtn').onclick=()=>$('#imp').click();
+$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const arr=JSON.parse(await f.text());for(const i of arr)await put(i);toast(`已匯入 ${arr.length} 題`);show('list')}
+ catch(err){toast('匯入失敗：檔案格式不正確')}e.target.value=''};
+
+/* ---------- similar practice ---------- */
+let pItem=null,pCur=[];
+$('#pClose').onclick=()=>{$('#pm').style.display='none'};
+function renderPractice(){
+ const box=$('#pList');box.innerHTML='';
+ if(!pCur.length)box.innerHTML='<div class="empty">還沒有題目，按「再出一批」</div>';
+ pCur.forEach((p,k)=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML='<div class="meta"><span class="tag">相似題 '+(k+1)+'</span></div><div class="q"></div><div class="row" style="margin-top:8px"><button class="b g" data-a="s">看答案</button><button class="b g r" data-a="x">刪除</button></div><div class="sol" style="display:none"><b>答案：</b><span class="ans"></span>\n<b>解法：</b><span class="stp"></span></div>';
+  renderQ(c.querySelector('.q'),p.question,'',letterOf(p.answer),()=>{c.querySelector('.sol').style.display='block';c.querySelector('[data-a=s]').textContent='收起答案'});c.querySelector('.ans').textContent=p.answer;c.querySelector('.stp').textContent=p.solution||'';
+  c.onclick=e=>{const a=e.target.dataset.a;
+   if(a==='s'){const s=c.querySelector('.sol'),open=s.style.display==='none';s.style.display=open?'block':'none';e.target.textContent=open?'收起答案':'看答案'}
+   if(a==='x'){pCur.splice(k,1);renderPractice()}};
+  math(c);box.append(c)});
+}
+function openPractice(it){pItem=it;pCur=(it.practice||[]).slice();$('#pm').style.display='block';renderPractice();if(!pCur.length)genPractice()}
+async function genPractice(){
+ const key=store.get('gkey');if(!key){toast('請先到「設定」填入 Gemini API Key');$('#pm').style.display='none';show('set');return}
+ const btn=$('#pGen');btn.disabled=true;btn.textContent='出題中…';
+ try{
+  const it=pItem;
+  const prompt=`你是台灣國中${it.subject}老師。請根據下面這題學生答錯的題目，出 3 題「相似題」：考同一個單元與觀念、難度相近，但數字、情境或選項不同，不能與原題相同。使用繁體中文，數學式用 LaTeX（行內用 $...$）。選擇題要附選項。每題都要有正確答案與簡短解題步驟。\n單元：${it.unit||'（未填）'}\n原題：${it.text||'（見圖片）'}\n原題解法：${it.solution||'（無）'}\n已出過的題目（不要重複）：\n${pCur.map(p=>p.question).join('\n')||'（無）'}`;
+  const parts=[{text:prompt}];
+  if(!it.text&&it.img)parts.push({inlineData:{mimeType:'image/jpeg',data:it.img.split(',')[1]}});
+  const model=store.get('gmodel','gemini-3.5-flash-lite');
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:.8,responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{question:{type:'STRING'},answer:{type:'STRING'},solution:{type:'STRING'}},required:['question','answer']}}}})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
+  const arr=JSON.parse(t);
+  pCur=[...pCur,...arr.filter(x=>x&&x.question)].slice(-12);renderPractice();
+ }catch(err){toast('出題失敗：'+err.message)}
+ btn.disabled=false;btn.textContent='再出一批';
+}
+$('#pGen').onclick=genPractice;
+$('#pSave').onclick=async()=>{try{pItem.practice=pCur;await put(pItem);toast('已存到這題，可在「複習」頁列印');renderList()}catch(e){toast('儲存失敗：'+e.message)}};
+
+/* ---------- theme: blue & gold basketball ---------- */
+const SUBICON={國文:'📖',英文:'🔤',數學:'➗',自然:'🔬',社會:'🌏',其他:'📌'};
+const THEMES={warriors:{icon:'🏀',title:'錯題三分王',cap:'穩穩投進每一題',empty:'🏀',win:'三分命中！+3',burst:['🏀','🔥','⭐','💛','💙'],ranks:['板凳','輪替','先發','全明星','傳奇'],
+ hero:`<svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a44"/><stop offset="1" stop-color="#1d428a"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3777"/><stop offset="1" stop-color="#0c1d48"/></linearGradient><path id="sp" d="M0-5L1.4-1.4L5 0L1.4 1.4L0 5L-1.4 1.4L-5 0L-1.4-1.4Z"/></defs><rect width="360" height="120" fill="url(#a)"/><g fill="#ffc72c" opacity=".85"><use href="#sp" x="30" y="24"/><use href="#sp" x="96" y="14" transform="translate(96 14) scale(.7) translate(-96 -14)"/><use href="#sp" x="250" y="20"/><use href="#sp" x="140" y="40" transform="translate(140 40) scale(.6) translate(-140 -40)"/></g><path d="M0 92H360V120H0Z" fill="url(#f)"/><g fill="none" stroke="#ffc72c" stroke-opacity=".7" stroke-width="2"><path d="M-10 92H370"/><path d="M60 92A120 64 0 0 1 300 92"/><ellipse cx="180" cy="92" rx="34" ry="9"/></g><rect x="284" y="8" width="56" height="40" rx="2" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="2.5"/><rect x="299" y="24" width="26" height="18" fill="none" stroke="#ffc72c" stroke-width="2"/><ellipse cx="312" cy="58" rx="20" ry="5.5" fill="none" stroke="#ff6a1a" stroke-width="3.5"/><g stroke="#fff" stroke-opacity=".75" stroke-width="1.2" fill="none"><path d="M293 60L299 88M303 63L306 90M312 64V91M321 63L318 90M331 60L325 88M296 70H328M299 79H325"/></g><path d="M40 96Q140 -26 296 58" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 6"/><g transform="translate(214 28)"><circle r="14" fill="#f97316" stroke="#1f1208" stroke-width="1.8"/><path d="M-14 0H14M0 -14V14M-10 -10Q0 0 -10 10M10 -10Q0 0 10 10" stroke="#1f1208" stroke-width="1.5" fill="none"/></g></svg>`}};
+function applyTheme(){const T=THEMES.warriors;state.theme='warriors';$('#hi').textContent=T.icon;$('#h1').textContent=T.title;$('#hero').innerHTML=T.hero+`<div class="cap">${T.cap}</div>`;updateHud(items)}
+
+/* star wall: photos are chosen by the user and kept only in this browser */
+let stars=[];try{stars=JSON.parse(store.get('stars','[]'))}catch(e){stars=[]}
+function saveStars(){try{localStorage.setItem('stars',JSON.stringify(stars));return true}catch(e){toast('空間不足，請先刪除幾張');return false}}
+function renderStars(){
+ const box=$('#stars');box.innerHTML='';
+ if(!stars.length)box.innerHTML='<div class="hint">💡 到「設定」→「球星牆」上傳喜歡的球星照片（只存在這支手機）</div>';
+ stars.forEach(s=>{const f=document.createElement('figure'),im=new Image(),c=document.createElement('figcaption');im.src=s.img;im.alt=s.name||'';c.textContent=s.name||'';f.append(im,c);box.append(f)});
+ const L=$('#starList');L.innerHTML='';
+ stars.forEach((s,k)=>{const r=document.createElement('div');r.className='srow';const im=new Image(),n=document.createElement('span'),d=document.createElement('button');im.src=s.img;n.textContent=s.name||'（未命名）';d.className='b g r';d.textContent='刪除';d.style.flex='0 0 auto';d.onclick=()=>{stars.splice(k,1);saveStars();renderStars()};r.append(im,n,d);L.append(r)});
+}
+$('#starAdd').onclick=async()=>{
+ const f=$('#starFile').files[0];if(!f){toast('請先選一張照片');return}
+ if(stars.length>=6){toast('最多 6 張，請先刪除一張');return}
+ const img=await blobToDataURL(await shrink(f,600));
+ stars.push({img,name:$('#starName').value.trim()});
+ if(!saveStars()){stars.pop();return}
+ $('#starFile').value='';$('#starName').value='';renderStars();toast('已加入球星牆');
+};
+$('#pop').onclick=()=>{$('#pop').style.display='none'};
+function celebrate(){
+ const T=THEMES.warriors;
+ if(stars.length){const s=stars[Math.floor(Math.random()*stars.length)];$('#popImg').src=s.img;$('#popTxt').textContent=T.win;$('#popName').textContent=s.name||'';$('#pop').style.display='flex';clearTimeout(celebrate.t);celebrate.t=setTimeout(()=>{$('#pop').style.display='none'},1800)}
+ else toast(T.win);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<16;i++){const e=document.createElement('span');e.textContent=T.burst[i%T.burst.length];
+  Object.assign(e.style,{position:'fixed',left:(10+Math.random()*80)+'vw',bottom:'14vh',fontSize:(20+Math.random()*18)+'px',zIndex:40,pointerEvents:'none'});
+  document.body.append(e);
+  e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${-160-Math.random()*220}px) rotate(${Math.random()*360-180}deg)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>e.remove();
+ }
+}
+applyTheme();renderStars();
+
+/* ---------- auth + init ---------- */
+if(!FIREBASE_CONFIG.projectId){$('#loginMsg').textContent='尚未設定 Firebase：請依說明把設定貼進檔案開頭的 FIREBASE_CONFIG。';$('#loginBtn').style.display='none'}
+else{
+ const app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);
+ db=initializeFirestore(app,{localCache:persistentLocalCache()});
+ $('#loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>toast('登入失敗：'+e.message));
+ $('#logout').onclick=()=>signOut(auth);
+ onAuthStateChanged(auth,async u=>{
+  if(!u){$('#login').style.display='flex';items=[];return}
+  try{const snap=await getDocs(collection(db,COL));items=snap.docs.map(d=>d.data());
+   $('#login').style.display='none';$('#who').textContent='目前登入：'+u.email;renderList()}
+  catch(e){$('#loginMsg').textContent='沒有權限讀取資料：此帳號可能不在允許名單內（'+u.email+'）。';signOut(auth)}
+ });
+}
+</script>
+</body>
+</html>
