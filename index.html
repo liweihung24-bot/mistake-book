@@ -63,6 +63,24 @@ button.b:disabled{opacity:.5}
 #login{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
 #login .card{max-width:340px;width:100%;padding:28px 20px}
 #login h2{margin:0 0 6px}
+#login .card{overflow:hidden}
+.swsvg{display:block;width:calc(100% + 40px);margin:-28px -20px 16px;height:auto}
+.swsvg .bx{transform:translateX(210px);animation:bx 3.4s linear infinite}
+.swsvg .by{transform:translateY(135px);animation:by 3.4s linear infinite}
+.swsvg .spin{animation:spin 1.2s linear infinite}
+.swsvg .net{transform-origin:210px 80px;animation:net 3.4s ease-out infinite}
+.swsvg .rimf{animation:rim 3.4s linear infinite}
+.swsvg .sparks circle{opacity:0;animation:spark 3.4s ease-out infinite}
+.swsvg .swt{opacity:0;transform-origin:96px 56px;animation:swt 3.4s ease-out infinite}
+@keyframes bx{0%{transform:translateX(40px)}52%{transform:translateX(210px)}100%{transform:translateX(210px)}}
+@keyframes by{0%{transform:translateY(205px);opacity:0;animation-timing-function:cubic-bezier(.15,.65,.4,1)}4%{opacity:1}28%{transform:translateY(24px);animation-timing-function:cubic-bezier(.55,0,.9,.6)}52%{transform:translateY(72px);animation-timing-function:ease-in}68%{transform:translateY(140px);animation-timing-function:ease-in}82%{transform:translateY(200px);animation-timing-function:ease-out}86%{transform:translateY(186px);animation-timing-function:ease-in}90%{transform:translateY(200px);opacity:1}97%{opacity:0}100%{transform:translateY(200px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes net{0%,50%{transform:scale(1,1)}56%{transform:scale(1.14,1.3)}64%{transform:scale(.93,.9)}72%{transform:scale(1.04,1.06)}80%,100%{transform:scale(1,1)}}
+@keyframes rim{0%,52%{stroke:#ff6a1a;filter:none}56%,62%{stroke:#ffd24d;filter:drop-shadow(0 0 7px #ffc72c)}72%,100%{stroke:#ff6a1a;filter:none}}
+@keyframes spark{0%,52%{opacity:0;transform:translate(0,0)}54%{opacity:1}72%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes swt{0%,53%{opacity:0;transform:scale(.4)}58%{opacity:1;transform:scale(1.2)}64%{transform:scale(1)}84%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.swsvg *{animation:none!important}.swsvg .swt{opacity:1}}
+
 #pm{position:fixed;inset:0;background:rgba(3,6,14,.82);z-index:15;overflow:auto;padding:12px;display:none}
 .sheet{max-width:760px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
 .katex{color:inherit}
@@ -76,7 +94,24 @@ button.b:disabled{opacity:.5}
 #pop{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(3,8,24,.75);z-index:35;color:#fff;text-align:center}
 #pop img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--pri);box-shadow:0 0 34px var(--pri)}
 #pop b{font-size:28px;color:var(--pri)}
+.opts{margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;margin-top:8px;font:inherit;cursor:pointer}
+.opt .cb{flex:0 0 22px;height:22px;border:2px solid var(--mute);border-radius:6px;margin-top:2px;position:relative}
+.opt .ol{font-weight:700;color:var(--pri)}
+.opt .ot{flex:1;word-break:break-word}
+.opt.sel{border-color:var(--pri)}.opt.sel .cb{background:var(--pri);border-color:var(--pri)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--field))}
+.opt.right .cb{background:var(--ok);border-color:var(--ok)}
+.opt.right .cb::after{content:'✓';position:absolute;inset:0;color:#04210f;font-size:16px;line-height:18px;text-align:center;font-weight:800}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--field));animation:shake .35s}
+.opt.wrong .cb{border-color:var(--bad)}
+.opt.wrong .cb::after{content:'✕';position:absolute;inset:0;color:var(--bad);font-size:15px;line-height:18px;text-align:center;font-weight:800}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.solbox{display:none}.solbox.open{display:block}
 @media print{
+ .solbox{display:none!important}.solbox.print{display:block!important}
+ .opt{border:0;background:#fff!important;color:#000;padding:2px 0;margin:2px 0;animation:none}.opt .cb{border-color:#000}.opt .ol{color:#000}
+ .opt.right .cb::after,.opt.wrong .cb::after{content:''}.opt.right .cb,.opt.wrong .cb,.opt.sel .cb{background:#fff;border-color:#000}
  :root{--bg:#fff;--card:#fff;--field:#fff;--ink:#000;--mute:#444;--line:#999;--ok:#000}
  header,.noprint,#toast,#pm{display:none!important}
  body{background:#fff!important;color:#000}
@@ -88,7 +123,29 @@ button.b:disabled{opacity:.5}
 </head>
 <body>
 <div id="login"><div class="card">
- <h2>📒 錯題本</h2>
+ <svg class="swsvg" viewBox="0 0 320 230" aria-hidden="true">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a44"/><stop offset="1" stop-color="#1d428a"/></linearGradient></defs>
+  <rect width="320" height="230" fill="url(#lg)"/>
+  <g fill="#ffc72c" opacity=".8"><circle cx="30" cy="30" r="1.6"/><circle cx="80" cy="60" r="1.2"/><circle cx="130" cy="22" r="1.5"/><circle cx="290" cy="40" r="1.4"/><circle cx="270" cy="120" r="1.2"/></g>
+  <path d="M0 214H320" stroke="#ffc72c" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M0 214H320V230H0Z" fill="#0c1d48"/>
+  <rect x="170" y="12" width="80" height="56" rx="3" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2.5"/>
+  <rect x="196" y="36" width="28" height="20" fill="none" stroke="#ffc72c" stroke-width="2"/>
+  <path d="M184 78a26 7 0 0 1 52 0" fill="none" stroke="#ff6a1a" stroke-width="4"/>
+  <g class="bx"><g class="by"><g class="spin"><circle r="13" fill="#f97316" stroke="#1f1208" stroke-width="1.8"/><path d="M-13 0H13M0 -13V13M-9 -9Q0 0 -9 9M9 -9Q0 0 9 9" stroke="#1f1208" stroke-width="1.5" fill="none"/></g></g></g>
+  <g class="net" stroke="#fff" stroke-opacity=".85" stroke-width="1.3" fill="none">
+   <path d="M184 80L197 126M194 83L202 127M204 85L207 128M214 85L213 128M224 83L218 127M234 80L223 126"/>
+   <path d="M188 92Q210 99 232 92M191 104Q210 110 229 104M195 116Q210 121 225 116"/>
+  </g>
+  <path class="rimf" d="M184 78a26 7 0 0 0 52 0" fill="none" stroke="#ff6a1a" stroke-width="4"/>
+  <g class="sparks" fill="#ffc72c">
+   <circle style="--dx:-34px;--dy:-26px" cx="210" cy="78" r="2.6"/><circle style="--dx:34px;--dy:-30px" cx="210" cy="78" r="2.6"/>
+   <circle style="--dx:-46px;--dy:6px" cx="210" cy="78" r="2"/><circle style="--dx:46px;--dy:4px" cx="210" cy="78" r="2"/>
+   <circle style="--dx:-14px;--dy:-44px" cx="210" cy="78" r="2.2"/><circle style="--dx:16px;--dy:-46px" cx="210" cy="78" r="2.2"/>
+  </g>
+  <text class="swt" x="96" y="64" text-anchor="middle" font-size="25" font-weight="900" fill="#ffc72c" stroke="#08122b" stroke-width="3" paint-order="stroke">三分命中！</text>
+ </svg>
+ <h2>🏀 我是Curry</h2>
  <p class="hint" id="loginMsg">請用家人的 Google 帳號登入，錯題會自動存到雲端。</p>
  <button class="b" id="loginBtn">使用 Google 登入</button>
 </div></div>
@@ -123,6 +180,7 @@ button.b:disabled{opacity:.5}
    <button class="b" id="ocrBtn">辨識文字（含數學式）</button>
    <button class="b g" id="clearSel">取消框選</button>
   </div>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:var(--ink);font-size:14px"><input type="checkbox" id="keepImg" style="width:auto;margin-top:5px"><span>保留題目照片<br><span class="hint">不勾選就只存文字，比較省雲端空間。辨識文字時仍會用到照片，辨識完不會留下。</span></span></label>
   <div class="row">
    <div><label>科目</label><select id="subject"></select></div>
    <div><label>考試名稱</label><input id="exam" list="examList" placeholder="例：第一次段考"><datalist id="examList"></datalist></div>
@@ -133,6 +191,8 @@ button.b:disabled{opacity:.5}
   <div class="card q" id="preview" style="display:none;margin-top:8px"></div>
   <label>錯誤原因</label>
   <select id="cause"><option>計算錯誤</option><option>觀念不清</option><option>粗心看錯</option><option>不會做</option><option>時間不夠</option><option>其他</option></select>
+  <label>正確答案（選擇題才需要，點選項時用來判斷對錯）</label>
+  <select id="answer"><option value="">未設定／非選擇題</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
   <label>正確解法／筆記</label><textarea id="solution"></textarea>
   <div class="row" style="margin-top:14px"><button class="b" id="save">儲存</button><button class="b g" id="reset">清除</button></div>
  </div>
@@ -168,6 +228,11 @@ button.b:disabled{opacity:.5}
   <b>帳號</b>
   <div class="hint" id="who"></div>
   <button class="b g" id="logout" style="margin-top:10px">登出</button>
+ </div>
+ <div class="card">
+  <b>照片儲存</b>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="defKeep" style="width:auto"> 新增錯題時，預設保留題目照片</label>
+  <div class="hint">每題仍可在新增或編輯時個別決定。編輯舊題目時取消勾選「保留題目照片」，就能刪除已存的照片。</div>
  </div>
  <div class="card">
   <b>備份與還原</b>
@@ -222,24 +287,56 @@ function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggl
 
 /* ---------- list ---------- */
 function updateHud(its){const m=its.filter(i=>i.mastered).length;{const lv=Math.floor(m/5)+1,R=THEMES[state.theme].ranks;$('#lv').textContent='Lv.'+lv+' '+R[Math.min(lv-1,R.length-1)]}$('#count').textContent=`已征服 ${m}/${its.length}`;$('#xpbar').style.width=Math.max(4,(m%5)/5*100)+'%'}
-function card(it,mode){
+/* ---------- clickable options ---------- */
+function parseOptions(text){
+ const re=/[(（]\s*([A-Ha-h])\s*[)）]/g,ms=[];let m;
+ while((m=re.exec(text||'')))ms.push({k:m[1].toUpperCase(),i:m.index,e:re.lastIndex});
+ const a=ms.findIndex(x=>x.k==='A');if(a<0)return null;
+ const seq=[ms[a]];let want='B';
+ for(let j=a+1;j<ms.length;j++)if(ms[j].k===want){seq.push(ms[j]);want=String.fromCharCode(want.charCodeAt(0)+1)}
+ if(seq.length<2)return null;
+ return {stem:text.slice(0,seq[0].i).trim(),opts:seq.map((x,n)=>({k:x.k,t:text.slice(x.e,n+1<seq.length?seq[n+1].i:text.length).trim()}))};
+}
+function renderQ(el,text,prefix,letter,onRight){
+ el.textContent='';const P=parseOptions(text);
+ if(!P){el.textContent=(prefix||'')+(text||'（只有照片）');return}
+ const st=document.createElement('div');st.textContent=(prefix||'')+P.stem;el.append(st);
+ const box=document.createElement('div');box.className='opts';
+ P.opts.forEach(o=>{
+  const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=o.k;
+  b.innerHTML='<span class="cb"></span><span class="ol"></span><span class="ot"></span>';
+  b.querySelector('.ol').textContent=`(${o.k})`;b.querySelector('.ot').textContent=o.t;
+  b.onclick=e=>{e.stopPropagation();
+   if(box.classList.contains('done'))return;
+   if(!letter){box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');toast('這題還沒設定正確答案，可按「編輯」補上');return}
+   if(o.k===letter){b.classList.add('right');box.classList.add('done');celebrate();onRight&&onRight()}
+   else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');toast('再想想看～')}};
+  box.append(b)});
+ el.append(box);
+}
+const letterOf=a=>{const m=String(a||'').match(/^\s*[（(]?\s*([A-Ha-h])(?![A-Za-z])\s*[)）]?/);return m?m[1].toUpperCase():''};
+
+function card(it,mode,prefix){
  const d=document.createElement('div');d.className='card item';d.dataset.s=it.subject;
  const url=it.img||'';
  d.innerHTML=`<div class="meta"><span class="tag">${SUBICON[it.subject]||''} ${it.subject}</span><span>${esc(it.exam||'')}</span><span>${esc(it.unit||'')}</span><span class="tag">${it.cause||''}</span>${it.mastered?'<span class="tag" style="color:var(--ok)">已熟練</span>':''}</div>
  <div class="q"></div>${url?`<img src="${url}" alt="題目照片">`:''}
- ${it.solution&&(mode==='list'||'sol')?`<div class="sol ${mode==='review'?'solr':''}"><b>解法：</b><span></span></div>`:''}
+ <div class="sol solbox ${mode==='review'&&$('#withSol').checked?'print':''}"><div class="sbody"></div><button class="b g noprint" data-a="m" style="margin-top:10px"></button></div>
  ${mode==='review'?'<div class="blank"></div>':''}
- ${mode==='list'?`<div class="noprint" style="margin-top:12px"><button class="b pr" data-a="p">⚡ 相似題練習${it.practice&&it.practice.length?`（已存 ${it.practice.length} 題）`:''}</button><div class="row"><button class="b g" data-a="m"></button><button class="b g" data-a="e">編輯</button><button class="b g r" data-a="d">刪除</button></div></div>`:''}`;
- d.querySelector('.q').textContent=it.text||'（只有照片）';
- const sp=d.querySelector('.sol span');if(sp)sp.textContent=it.solution;
- if(mode==='review'&&!$('#withSol').checked){const s=d.querySelector('.solr');if(s)s.classList.add('noprint')}
- const mb=d.querySelector('[data-a=m]');if(mb)mb.textContent=it.mastered?'↩ 重新練習':'✓ 已熟練';
+ ${mode==='list'?`<div class="noprint" style="margin-top:12px"><button class="b pr" data-a="p">⚡ 相似題練習${it.practice&&it.practice.length?`（已存 ${it.practice.length} 題）`:''}</button><div class="row"><button class="b g" data-a="s">看解答</button><button class="b g" data-a="e">編輯</button><button class="b g r" data-a="d">刪除</button></div></div>`:`<div class="noprint" style="margin-top:12px"><button class="b g" data-a="s" style="width:100%">看解答</button></div>`}`;
+ const openSol=()=>{d.querySelector('.solbox').classList.add('open');d.querySelector('[data-a=s]').textContent='收起解答'};
+ renderQ(d.querySelector('.q'),it.text,prefix,it.answer||'',openSol);
+ const sb=d.querySelector('.sbody');
+ if(it.answer){const a=document.createElement('div');a.innerHTML='<b>正確答案：</b><span></span>';a.lastChild.textContent=`(${it.answer})`;sb.append(a)}
+ const s2=document.createElement('div');s2.innerHTML='<b>解法：</b><span></span>';s2.lastChild.textContent=it.solution||'（還沒有填寫解法，可按「編輯」補上）';sb.append(s2);
+ d.querySelector('[data-a=m]').textContent=it.mastered?'↩ 重新練習':'✓ 標為已熟練';
  if(mode==='review'&&it.practice&&it.practice.length&&$('#withPrac').checked){const w=document.createElement('div');w.className='prac';
   it.practice.forEach((p,k)=>{const e=document.createElement('div');e.className='q';e.textContent=`相似題 ${k+1}：${p.question}`;w.append(e);
    if($('#withSol').checked){const a=document.createElement('div');a.className='sol';a.textContent=`答案：${p.answer}　${p.solution||''}`;w.append(a)}
    const bl=document.createElement('div');bl.className='blank';w.append(bl)});d.append(w)}
  d.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
-  if(a==='m'){it.mastered=!it.mastered;await put(it);if(it.mastered)celebrate();renderList()}
+  if(a==='s'){const o=d.querySelector('.solbox').classList.toggle('open');e.target.textContent=o?'收起解答':'看解答'}
+  if(a==='m'){it.mastered=!it.mastered;await put(it);if(it.mastered)celebrate();updateHud(items);mode==='list'?renderList():renderReview()}
   if(a==='d'&&confirm('確定刪除這題？')){await del(it.id);renderList()}
   if(a==='e')edit(it);if(a==='p')openPractice(it)};
  math(d);return d;
@@ -264,17 +361,17 @@ async function renderReview(){
  const box=$('#reviewList');box.innerHTML='';
  const f=items.filter(i=>(state.rSubject==='全部'||i.subject===state.rSubject)&&(!$('#onlyOpen').checked||!i.mastered));
  if(!f.length)box.innerHTML='<div class="empty">沒有需要複習的題目 🎉</div>';
- f.forEach((i,n)=>{const c=card(i,'review');c.querySelector('.q').textContent=`【${n+1}】 `+(i.text||'（見照片）');math(c);box.append(c)});
+ f.forEach((i,n)=>box.append(card(i,'review',`【${n+1}】 `)));
 }
 $('#onlyOpen').onchange=$('#withSol').onchange=$('#withPrac').onchange=renderReview;
 $('#printBtn').onclick=()=>print();
 
 /* ---------- add / edit ---------- */
 $('#subject').innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join('');
-function resetForm(){state.editId=null;state.imgBlob=null;state.imgData=null;state.crop=null;if(state.imgUrl)URL.revokeObjectURL(state.imgUrl);state.imgUrl=null;
- ['#text','#solution','#unit'].forEach(s=>$(s).value='');$('#file').value='';$('#crop').style.display='none';$('#ocrRow').style.display='none';$('#sel').style.display='none';$('#preview').style.display='none';$('#formTitle').textContent='新增錯題'}
+function resetForm(){$('#keepImg').checked=$('#defKeep').checked;state.editId=null;state.imgBlob=null;state.imgData=null;state.crop=null;if(state.imgUrl)URL.revokeObjectURL(state.imgUrl);state.imgUrl=null;
+ ['#text','#solution','#unit'].forEach(s=>$(s).value='');$('#answer').value='';$('#file').value='';$('#crop').style.display='none';$('#ocrRow').style.display='none';$('#sel').style.display='none';$('#preview').style.display='none';$('#formTitle').textContent='新增錯題'}
 $('#reset').onclick=resetForm;
-function edit(it){resetForm();state.editId=it.id;$('#formTitle').textContent='編輯錯題';$('#subject').value=it.subject;$('#exam').value=it.exam||'';$('#unit').value=it.unit||'';$('#text').value=it.text||'';$('#cause').value=it.cause;$('#solution').value=it.solution||'';state.imgData=it.img||null;state.keep=it;updPreview();show('add')}
+function edit(it){resetForm();state.editId=it.id;$('#formTitle').textContent='編輯錯題';$('#subject').value=it.subject;$('#exam').value=it.exam||'';$('#unit').value=it.unit||'';$('#text').value=it.text||'';$('#cause').value=it.cause;$('#solution').value=it.solution||'';$('#answer').value=it.answer||'';state.imgData=it.img||null;state.keep=it;$('#keepImg').checked=!!it.img;updPreview();show('add')}
 function updPreview(){const p=$('#preview');const t=$('#text').value;p.style.display=t?'block':'none';p.textContent=t;math(p)}
 $('#text').oninput=updPreview;
 
@@ -284,7 +381,7 @@ async function shrink(file,max=1400){
  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
  return new Promise(r=>c.toBlob(r,'image/jpeg',.8));
 }
-$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#keepImg').checked=$('#defKeep').checked;
  state.imgBlob=await shrink(f);state.crop=null;$('#sel').style.display='none';
  if(state.imgUrl)URL.revokeObjectURL(state.imgUrl);state.imgUrl=URL.createObjectURL(state.imgBlob);
  $('#cropImg').src=state.imgUrl;$('#crop').style.display='block';$('#ocrRow').style.display='flex'};
@@ -324,18 +421,21 @@ $('#ocrBtn').onclick=async()=>{
 
 $('#save').onclick=async()=>{
  const text=$('#text').value.trim();
- if(!text&&!state.imgBlob&&!state.imgData){toast('請至少拍照或輸入題目');return}
+ const keep=$('#keepImg').checked;
+ if(!text&&!(keep&&(state.imgBlob||state.imgData))){toast(keep?'請至少拍照或輸入題目':'沒有保留照片時，請輸入題目文字（可先按「辨識文字」）');return}
  const old=state.editId?state.keep:null;
- let img=state.imgData||null;
- if(state.imgUrl){const b=await croppedBlob();img=await blobToDataURL(b);
+ let img=keep?(state.imgData||null):null;
+ if(keep&&state.imgUrl){const b=await croppedBlob();img=await blobToDataURL(b);
   if(img.length>650000){const bm=await createImageBitmap(b),cv=document.createElement('canvas'),k=.6;cv.width=bm.width*k;cv.height=bm.height*k;cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);img=cv.toDataURL('image/jpeg',.7)}}
  if(img&&img.length>750000){toast('照片太大，請框選較小的範圍');return}
- try{await put({id:state.editId||crypto.randomUUID(),subject:$('#subject').value,exam:$('#exam').value.trim(),unit:$('#unit').value.trim(),cause:$('#cause').value,text,solution:$('#solution').value.trim(),img,mastered:old?old.mastered:false,practice:old?(old.practice||[]):[],created:old?old.created:Date.now(),by:auth.currentUser?.email||''})}catch(e){toast('儲存失敗：'+e.message);return}
+ try{await put({id:state.editId||crypto.randomUUID(),subject:$('#subject').value,exam:$('#exam').value.trim(),unit:$('#unit').value.trim(),cause:$('#cause').value,text,solution:$('#solution').value.trim(),answer:$('#answer').value,img,mastered:old?old.mastered:false,practice:old?(old.practice||[]):[],created:old?old.created:Date.now(),by:auth.currentUser?.email||''})}catch(e){toast('儲存失敗：'+e.message);return}
  const keepExam=$('#exam').value,keepSub=$('#subject').value;resetForm();$('#exam').value=keepExam;$('#subject').value=keepSub;
  toast('已儲存');show('list');
 };
 
 /* ---------- settings / backup ---------- */
+$('#defKeep').checked=store.get('defkeep','1')==='1';$('#keepImg').checked=$('#defKeep').checked;
+$('#defKeep').onchange=()=>store.set('defkeep',$('#defKeep').checked?'1':'0');
 $('#key').value=store.get('gkey');$('#model').value=store.get('gmodel','gemini-3.5-flash-lite');
 $('#saveSet').onclick=()=>{store.set('gkey',$('#key').value.trim());store.set('gmodel',$('#model').value.trim()||'gemini-3.5-flash-lite');toast('設定已儲存')};
 $('#exp').onclick=async()=>{
@@ -358,7 +458,7 @@ function renderPractice(){
  pCur.forEach((p,k)=>{
   const c=document.createElement('div');c.className='card';
   c.innerHTML='<div class="meta"><span class="tag">相似題 '+(k+1)+'</span></div><div class="q"></div><div class="row" style="margin-top:8px"><button class="b g" data-a="s">看答案</button><button class="b g r" data-a="x">刪除</button></div><div class="sol" style="display:none"><b>答案：</b><span class="ans"></span>\n<b>解法：</b><span class="stp"></span></div>';
-  c.querySelector('.q').textContent=p.question;c.querySelector('.ans').textContent=p.answer;c.querySelector('.stp').textContent=p.solution||'';
+  renderQ(c.querySelector('.q'),p.question,'',letterOf(p.answer),()=>{c.querySelector('.sol').style.display='block';c.querySelector('[data-a=s]').textContent='收起答案'});c.querySelector('.ans').textContent=p.answer;c.querySelector('.stp').textContent=p.solution||'';
   c.onclick=e=>{const a=e.target.dataset.a;
    if(a==='s'){const s=c.querySelector('.sol'),open=s.style.display==='none';s.style.display=open?'block':'none';e.target.textContent=open?'收起答案':'看答案'}
    if(a==='x'){pCur.splice(k,1);renderPractice()}};
